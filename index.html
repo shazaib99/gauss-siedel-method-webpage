@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gauss-Seidel Method Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- MathJax for rendering equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Gauss-Seidel Method</h1>
+            <p class="subtitle">An iterative technique for solving linear systems of equations.</p>
+            <a href="#solver" class="btn btn-primary">Try the Solver</a>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="definition" class="card">
+            <h2>What is it?</h2>
+            <p>
+                The <strong>Gauss-Seidel method</strong> is an iterative method used to solve a linear system of equations.
+                Though it can be applied to any matrix with non-zero elements on the diagonals, convergence is only guaranteed if the matrix is either strictly diagonally dominant, or symmetric and positive definite.
+            </p>
+            <p>
+                It is named after the German mathematicians Carl Friedrich Gauss and Philipp Ludwig von Seidel.
+            </p>
+        </section>
+
+        <section id="algorithm" class="card">
+            <h2>The Algorithm</h2>
+            <div class="algorithm-steps">
+                <ol>
+                    <li>Start with an initial guess for the solution vector \( x^{(0)} \). Usually, this is the zero vector.</li>
+                    <li>Iterate through each equation in the system.</li>
+                    <li>For the \( i \)-th equation, solve for \( x_i \) using the most recently computed values for the other variables.</li>
+                    <li>Repeat the process until the relative error falls below a specified tolerance level.</li>
+                </ol>
+            </div>
+            <div class="formula-box">
+                $$ x_i^{(k+1)} = \frac{1}{a_{ii}} \left( b_i - \sum_{j=1}^{i-1} a_{ij} x_j^{(k+1)} - \sum_{j=i+1}^{n} a_{ij} x_j^{(k)} \right) $$
+                <p class="caption">General formula for the method.</p>
+            </div>
+        </section>
+
+        <section id="flowchart" class="card">
+            <h2>Flowchart</h2>
+            <div class="flowchart-container">
+                <!-- Simple SVG Flowchart -->
+                <svg viewBox="0 0 600 800" class="flowchart-svg">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                          <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+                        </marker>
+                    </defs>
+                    
+                    <!-- Nodes -->
+                    <rect x="200" y="20" width="200" height="60" rx="10" ry="10" class="node start" />
+                    <text x="300" y="55" text-anchor="middle" class="node-text">Start</text>
+                    
+                    <path d="M300 80 L300 120" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+                    
+                    <rect x="150" y="120" width="300" height="60" class="node process" />
+                    <text x="300" y="155" text-anchor="middle" class="node-text">Define System Ax = b</text>
+                    
+                    <path d="M300 180 L300 220" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+                    
+                    <rect x="150" y="220" width="300" height="60" class="node process" />
+                    <text x="300" y="255" text-anchor="middle" class="node-text">Initialize x(0), tolerance, max_iter</text>
+                    
+                    <path d="M300 280 L300 320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+
+                    <polygon points="300,320 450,380 300,440 150,380" class="node decision" />
+                    <text x="300" y="385" text-anchor="middle" class="node-text">k < max_iter?</text>
+                    
+                    <path d="M300 440 L300 480" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+                    <text x="310" y="460" class="path-label">Yes</text>
+
+                    <!-- Loop Body -->
+                    <rect x="150" y="480" width="300" height="60" class="node process" />
+                    <text x="300" y="515" text-anchor="middle" class="node-text">Calculate new x(k+1)</text>
+
+                    <path d="M300 540 L300 580" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+
+                    <polygon points="300,580 450,640 300,700 150,640" class="node decision" />
+                    <text x="300" y="645" text-anchor="middle" class="node-text">Converged?</text>
+
+                    <!-- Convergence logic lines -->
+                    <path d="M450 640 L500 640 L500 380 L450 380" stroke="#333" stroke-width="2" fill="none" class="loop-path" marker-end="url(#arrowhead)" />
+                    <text x="510" y="500" class="path-label">No (Next Iteration)</text>
+
+                    <path d="M300 700 L300 740" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+                    <text x="310" y="720" class="path-label">Yes</text>
+
+                    <rect x="200" y="740" width="200" height="60" rx="10" ry="10" class="node end" />
+                    <text x="300" y="775" text-anchor="middle" class="node-text">Output Solution</text>
+                    
+                     <!-- No loop from k < max_iter -->
+                     <path d="M150 380 L100 380 L100 770 L200 770" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+                     <text x="50" y="575" class="path-label">No</text>
+                </svg>
+            </div>
+        </section>
+
+        <section id="example" class="card">
+            <h2>Example</h2>
+            <p>Consider the system:</p>
+            <div class="math-block">
+                $$ 4x + y - z = 3 $$
+                $$ -2x + 6y + z = 9 $$
+                $$ -x + y + 7z = -6 $$
+            </div>
+            <p>Rearranging for x, y, z:</p>
+             <div class="math-block">
+                $$ x = \frac{3 - y + z}{4} $$
+                $$ y = \frac{9 + 2x - z}{6} $$
+                $$ z = \frac{-6 + x - y}{7} $$
+            </div>
+            <p>Starting with \( (0,0,0) \), the first iteration yields new values which are immediately used for subsequent calculations within the same step.</p>
+        </section>
+
+        <section id="solver" class="card solver-section">
+            <h2>Interactive Solver</h2>
+            <p>Enter the number of variables (equations) to begin.</p>
+            
+            <div class="input-group">
+                <label for="dimension">Number of Variables (n):</label>
+                <input type="number" id="dimension" min="2" max="5" value="3">
+                <button id="generate-matrix-btn" class="btn btn-secondary">Set Matrix Size</button>
+            </div>
+
+            <div id="matrix-input-container" class="hidden">
+                <h3>Enter Coefficients and Constants</h3>
+                <p class="hint">Ensure the matrix is diagonally dominant for best results.</p>
+                <form id="matrix-form">
+                    <div id="matrix-grid" class="matrix-grid"></div>
+                    
+                    <div class="solver-controls">
+                        <div class="control-item">
+                            <label>Initial Guesses (optional, defaults to 0):</label>
+                            <div id="initial-guess-grid" class="guess-grid"></div>
+                        </div>
+                        <div class="control-item">
+                           <label for="tolerance">Tolerance:</label>
+                           <input type="number" id="tolerance" value="0.0001" step="0.0001">
+                        </div>
+                        <div class="control-item">
+                            <label for="max-iterations">Max Iterations:</label>
+                            <input type="number" id="max-iterations" value="50">
+                         </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Solve System</button>
+                </form>
+            </div>
+
+            <div id="results-container" class="hidden">
+                 <h3>Solution</h3>
+                 <div id="final-solution" class="solution-display"></div>
+                 
+                 <details>
+                     <summary>Show Iteration Steps</summary>
+                     <table id="iteration-table">
+                         <thead>
+                             <!-- Headers generated dynamically -->
+                         </thead>
+                         <tbody>
+                             <!-- Rows generated dynamically -->
+                         </tbody>
+                     </table>
+                 </details>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Gauss-Seidel Method Explorer.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
